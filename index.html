@@ -1,0 +1,252 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>گلدوزی موسوم | گالری طرح‌ها</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #120e0a;
+      color: #f5ead2;
+      line-height: 1.8;
+    }
+
+    header {
+      padding: 14px 7%;
+      background: #1b140e;
+      border-bottom: 1px solid #56412a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      color: #f0d48c;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #f5ead2;
+      text-decoration: none;
+      margin-right: 18px;
+    }
+
+    nav a:hover {
+      color: #f0d48c;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 18px;
+      background: radial-gradient(ellipse at top, #302316, #120e0a 70%);
+    }
+
+    .hero h1 {
+      color: #f0d48c;
+      font-size: 2rem;
+      margin: 0 0 10px;
+    }
+
+    .hero p {
+      color: #d2c4aa;
+      margin: 0 0 20px;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #b58a3c;
+      color: #160f08;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #d3ad5d;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: #f0d48c;
+      border: 1px solid #b58a3c;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    h2 {
+      color: #f0d48c;
+      text-align: center;
+      margin: 0 0 24px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      overflow: hidden;
+      background: #241c15;
+      border: 1px solid #56412a;
+      border-radius: 12px;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      background: #050505;
+    }
+
+    .card h3 {
+      text-align: center;
+      color: #f0d48c;
+      padding: 0 10px;
+      margin: 12px 0 2px;
+    }
+
+    .price {
+      text-align: center;
+      color: #fff;
+      margin: 0 0 14px;
+      font-weight: bold;
+    }
+
+    .info {
+      margin-top: 35px;
+      padding: 22px;
+      text-align: center;
+      background: #241c15;
+      border: 1px solid #56412a;
+      border-radius: 12px;
+    }
+
+    .info h2 {
+      margin-bottom: 10px;
+    }
+
+    .phone {
+      color: #f0d48c;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      color: #c9bda8;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">گلدوزی موسوم</div>
+    <nav>
+      <a href="#gallery">طرح‌ها</a>
+      <a href="#contact">تماس</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>طرح‌های گلدوزی موسوم</h1>
+    <p>برای دیدن طرح‌ها و ثبت سفارش، با ما در ارتباط باشید.</p>
+
+    <a
+      class="button"
+      href="https://wa.me/989922782988?text=سلام%20برای%20سفارش%20طرح%20گلدوزی%20پیام%20می‌دهم"
+      target="_blank"
+      rel="noopener"
+    >سفارش در واتساپ</a>
+
+    <a class="button secondary" href="tel:+989922782988">تماس تلفنی</a>
+  </section>
+
+  <main>
+    <section id="gallery">
+      <h2>گالری طرح‌ها</h2>
+
+      <div class="gallery">
+        <article class="card">
+          <img src="hasht-rang-ayene.jpg" alt="طرح هشت‌رنگ آینه‌ای">
+          <h3>هشت‌رنگ آینه‌ای</h3>
+          <p class="price">قیمت: ۷٬۰۰۰٬۰۰۰ تومان</p>
+        </article>
+
+        <article class="card">
+          <img src="do-rang-negin-dar.jpg" alt="طرح دو‌رنگ گلی نگین‌دار">
+          <h3>دو‌رنگ گلی نگین‌دار</h3>
+          <p class="price">قیمت: ۶٬۵۰۰٬۰۰۰ تومان</p>
+        </article>
+
+        <article class="card">
+          <img src="arab-dooz.jpg" alt="طرح عرب‌دوز">
+          <h3>عرب‌دوز</h3>
+          <p class="price">قیمت: ۶٬۵۰۰٬۰۰۰ تومان</p>
+        </article>
+
+        <article class="card">
+          <img src="tak-rang-ayene.jpg" alt="طرح تک‌رنگ آینه‌ای">
+          <h3>تک‌رنگ آینه‌ای</h3>
+          <p class="price">قیمت: ۴٬۰۰۰٬۰۰۰ تومان</p>
+        </article>
+
+        <article class="card">
+          <img src="chalbele.jpg" alt="طرح چلبله">
+          <h3>چلبله</h3>
+          <p class="price">قیمت: ۵٬۰۰۰٬۰۰۰ تومان</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="info" id="contact">
+      <h2>ثبت سفارش و تماس</h2>
+      <p>برای سفارش یا پرسیدن دربارهٔ طرح‌ها، پیام بدهید یا تماس بگیرید.</p>
+      <p>
+        شماره:
+        <a class="phone" href="tel:+989922782988">۰۹۹۲۲۷۸۲۹۸۸</a>
+      </p>
+      <a
+        class="button"
+        href="https://wa.me/989922782988"
+        target="_blank"
+        rel="noopener"
+      >پیام در واتساپ</a>
+    </section>
+  </main>
+
+  <footer>© گلدوزی موسوم</footer>
+</body>
+</html>
