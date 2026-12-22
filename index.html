@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>گلدوزی موسوم | طرح‌های گلدوزی و ثبت سفارش</title>
-  <meta name="description" content="نمونه طرح‌های گلدوزی موسوم را ببینید. برای سفارش طرح گلدوزی یا پرسیدن قیمت، از طریق واتساپ یا تلفن با ما در ارتباط باشید.">
+  <title>گلدوزی موسوم | فروش طرح گلدوزی و پذیرش لباس جهت دوخت</title>
+  <meta name="description" content="گلدوزی موسوم؛ فروش طرح گلدوزی و پذیرش لباس جهت دوخت. نمونه‌طرح‌ها را ببینید. برای سفارش یا پرسیدن قیمت، از طریق واتساپ یا تلفن با ما در ارتباط باشید.">
 
   <style>
     * {
@@ -112,12 +112,61 @@
       border-radius: 12px;
     }
 
-    .card img {
+    .card .main-photo {
       display: block;
       width: 100%;
       height: 280px;
       object-fit: contain;
       background: #050505;
+      cursor: zoom-in;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px 0;
+      overflow-x: auto;
+    }
+
+    .thumbs img {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      cursor: pointer;
+    }
+
+    .thumbs img.active {
+      border-color: #b58a3c;
+      opacity: 1;
+    }
+
+    .zoom-box {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.9);
+      cursor: zoom-out;
+    }
+
+    .zoom-box.open {
+      display: flex;
+    }
+
+    .zoom-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      touch-action: none;
+      transform-origin: center center;
     }
 
     .card h3 {
@@ -132,6 +181,32 @@
       color: #fff;
       margin: 0 0 14px;
       font-weight: bold;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      padding: 22px;
+      text-align: center;
+      background: #241c15;
+      border: 1px solid #56412a;
+      border-radius: 12px;
+    }
+
+    .service-card h3 {
+      color: #f0d48c;
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .service-card p {
+      color: #d2c4aa;
+      margin: 0 0 14px;
     }
 
     .info {
@@ -152,10 +227,30 @@
       text-decoration: none;
     }
 
+    .instagram {
+      color: #f0d48c;
+      text-decoration: none;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .instagram:hover {
+      text-decoration: underline;
+    }
+
     footer {
       padding: 20px;
       text-align: center;
       color: #c9bda8;
+    }
+
+    footer a {
+      color: #f0d48c;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 600px) {
@@ -179,14 +274,16 @@
   <header>
     <div class="brand">گلدوزی موسوم</div>
     <nav>
+      <a href="#services">خدمات</a>
       <a href="#gallery">طرح‌ها</a>
       <a href="#contact">تماس</a>
+      <a href="https://www.instagram.com/bhezad_irannejad" target="_blank" rel="noopener">اینستاگرام</a>
     </nav>
   </header>
 
   <section class="hero">
-    <h1>گلدوزی موسوم؛ طرح‌های گلدوزی و ثبت سفارش</h1>
-    <p>نمونه‌طرح‌های گلدوزی موسوم را ببینید. برای سفارش یا پرسیدن قیمت، در واتساپ پیام بدهید یا تماس بگیرید.</p>
+    <h1>گلدوزی موسوم؛ فروش طرح گلدوزی و پذیرش لباس جهت دوخت</h1>
+    <p>گلدوزی موسوم فروش طرح گلدوزی و پذیرش لباس جهت دوخت. نمونه‌طرح‌هایم را ببینید. برای سفارش یا پرسیدن قیمت، در واتساپ پیام بدهید یا تماس بگیرید.</p>
 
     <a
       class="button"
@@ -199,36 +296,96 @@
   </section>
 
   <main>
+    <section id="services">
+      <h2>خدمات گلدوزی موسوم</h2>
+
+      <div class="services">
+        <article class="service-card">
+          <h3>فروش طرح گلدوزی</h3>
+          <p>طرح‌های آماده گلدوزی را ببینید و برای سفارش پیام بدهید.</p>
+          <a class="button" href="#gallery">دیدن طرح‌ها</a>
+        </article>
+
+        <article class="service-card">
+          <h3>پذیرش لباس جهت دوخت</h3>
+          <p>لباس خود را برای گلدوزی و دوخت به ما بسپارید. برای هماهنگی پیام بدهید یا تماس بگیرید.</p>
+          <a class="button secondary" href="#contact">هماهنگی و تماس</a>
+        </article>
+      </div>
+    </section>
+
     <section id="gallery">
       <h2>گالری طرح‌های گلدوزی</h2>
 
       <div class="gallery">
         <article class="card">
-          <img src="hasht-rang-ayene.jpg" alt="طرح هشت‌رنگ آینه‌ای گلدوزی موسوم">
+          <img class="main-photo" src="images/hasht-rang-ayene/jig.jpg" alt="طرح هشت‌رنگ آینه‌ای گلدوزی موسوم">
+          <div class="thumbs">
+            <img src="images/hasht-rang-ayene/tak.jpg" alt="نمای کلی طرح هشت‌رنگ آینه‌ای">
+            <img src="images/hasht-rang-ayene/gole.jpg" alt="نمای گل طرح هشت‌رنگ آینه‌ای">
+            <img src="images/hasht-rang-ayene/astin.jpg" alt="نمای آستین طرح هشت‌رنگ آینه‌ای">
+            <img src="images/hasht-rang-ayene/daman.jpg" alt="نمای دامن طرح هشت‌رنگ آینه‌ای">
+            <img src="images/hasht-rang-ayene/pandol.jpg" alt="نمای پاندول طرح هشت‌رنگ آینه‌ای">
+            <img class="active" src="images/hasht-rang-ayene/jig.jpg" alt="نمای جیگ طرح هشت‌رنگ آینه‌ای">
+            <img src="images/hasht-rang-ayene/shalvar.jpg" alt="نمای شلوار طرح هشت‌رنگ آینه‌ای">
+          </div>
           <h3>هشت‌رنگ آینه‌ای</h3>
           <p class="price">قیمت: ۷٬۰۰۰٬۰۰۰ تومان</p>
         </article>
 
         <article class="card">
-          <img src="do-rang-negin-dar.jpg" alt="طرح دو‌رنگ گلی نگین‌دار گلدوزی موسوم">
+          <img class="main-photo" src="images/do-rang-negin-dar/jig.jpg" alt="طرح دو‌رنگ گلی نگین‌دار گلدوزی موسوم">
+          <div class="thumbs">
+            <img src="images/do-rang-negin-dar/tak.jpg" alt="نمای کلی طرح دو‌رنگ گلی نگین‌دار">
+            <img src="images/do-rang-negin-dar/astin.jpg" alt="نمای آستین طرح دو‌رنگ گلی نگین‌دار">
+            <img src="images/do-rang-negin-dar/daman.jpg" alt="نمای دامن طرح دو‌رنگ گلی نگین‌دار">
+            <img src="images/do-rang-negin-dar/pandol.jpg" alt="نمای پاندول طرح دو‌رنگ گلی نگین‌دار">
+            <img class="active" src="images/do-rang-negin-dar/jig.jpg" alt="نمای جیگ طرح دو‌رنگ گلی نگین‌دار">
+            <img src="images/do-rang-negin-dar/shalvar.jpg" alt="نمای شلوار طرح دو‌رنگ گلی نگین‌دار">
+          </div>
           <h3>دو‌رنگ گلی نگین‌دار</h3>
           <p class="price">قیمت: ۶٬۵۰۰٬۰۰۰ تومان</p>
         </article>
 
         <article class="card">
-          <img src="arab-dooz.jpg" alt="طرح عرب‌دوز گلدوزی موسوم">
+          <img class="main-photo" src="images/arab-dooz/jig.jpg" alt="طرح عرب‌دوز گلدوزی موسوم">
+          <div class="thumbs">
+            <img src="images/arab-dooz/tak.jpg" alt="نمای کلی طرح عرب‌دوز">
+            <img src="images/arab-dooz/astin.jpg" alt="نمای آستین طرح عرب‌دوز">
+            <img src="images/arab-dooz/daman.jpg" alt="نمای دامن طرح عرب‌دوز">
+            <img src="images/arab-dooz/pandol.jpg" alt="نمای پاندول طرح عرب‌دوز">
+            <img class="active" src="images/arab-dooz/jig.jpg" alt="نمای جیگ طرح عرب‌دوز">
+            <img src="images/arab-dooz/shalvar.jpg" alt="نمای شلوار طرح عرب‌دوز">
+          </div>
           <h3>عرب‌دوز</h3>
           <p class="price">قیمت: ۶٬۵۰۰٬۰۰۰ تومان</p>
         </article>
 
         <article class="card">
-          <img src="tak-rang-ayene.jpg" alt="طرح تک‌رنگ آینه‌ای گلدوزی موسوم">
+          <img class="main-photo" src="images/tak-rang-ayene/jig.jpg" alt="طرح تک‌رنگ آینه‌ای گلدوزی موسوم">
+          <div class="thumbs">
+            <img src="images/tak-rang-ayene/tak.jpg" alt="نمای کلی طرح تک‌رنگ آینه‌ای">
+            <img src="images/tak-rang-ayene/gole.jpg" alt="نمای گل طرح تک‌رنگ آینه‌ای">
+            <img src="images/tak-rang-ayene/astin.jpg" alt="نمای آستین طرح تک‌رنگ آینه‌ای">
+            <img src="images/tak-rang-ayene/daman.jpg" alt="نمای دامن طرح تک‌رنگ آینه‌ای">
+            <img src="images/tak-rang-ayene/pandol.jpg" alt="نمای پاندول طرح تک‌رنگ آینه‌ای">
+            <img class="active" src="images/tak-rang-ayene/jig.jpg" alt="نمای جیگ طرح تک‌رنگ آینه‌ای">
+            <img src="images/tak-rang-ayene/shalvar.jpg" alt="نمای شلوار طرح تک‌رنگ آینه‌ای">
+          </div>
           <h3>تک‌رنگ آینه‌ای</h3>
           <p class="price">قیمت: ۴٬۰۰۰٬۰۰۰ تومان</p>
         </article>
 
         <article class="card">
-          <img src="chalbele.jpg" alt="طرح چلبله گلدوزی موسوم">
+          <img class="main-photo" src="images/chalbele/jig.jpg" alt="طرح چلبله گلدوزی موسوم">
+          <div class="thumbs">
+            <img src="images/chalbele/tak.jpg" alt="نمای کلی طرح چلبله">
+            <img src="images/chalbele/gol.jpg" alt="نمای گل طرح چلبله">
+            <img src="images/chalbele/astin-shl.jpg" alt="نمای آستین و شلوار طرح چلبله">
+            <img src="images/chalbele/daman.jpg" alt="نمای دامن طرح چلبله">
+            <img src="images/chalbele/pandol.jpg" alt="نمای پاندول طرح چلبله">
+            <img class="active" src="images/chalbele/jig.jpg" alt="نمای جیگ طرح چلبله">
+          </div>
           <h3>چلبله</h3>
           <p class="price">قیمت: ۵٬۰۰۰٬۰۰۰ تومان</p>
         </article>
@@ -236,11 +393,20 @@
     </section>
 
     <section class="info" id="contact">
-      <h2>ثبت سفارش و تماس با گلدوزی موسوم</h2>
-      <p>برای سفارش یا پرسیدن دربارهٔ طرح‌ها و قیمت‌ها، پیام بدهید یا تماس بگیرید.</p>
+      <h2>سفارش و تماس با گلدوزی موسوم</h2>
+      <p>گلدوزی موسوم فروش طرح گلدوزی و پذیرش لباس جهت دوخت. نمونه‌طرح‌هایم را ببینید. برای سفارش یا پرسیدن قیمت، در واتساپ پیام بدهید یا تماس بگیرید.</p>
       <p>
         شماره:
         <a class="phone" href="tel:+989922782988">۰۹۹۲۲۷۸۲۹۸۸</a>
+      </p>
+      <p>
+        اینستاگرام:
+        <a
+          class="instagram"
+          href="https://www.instagram.com/bhezad_irannejad"
+          target="_blank"
+          rel="noopener"
+        >@bhezad_irannejad</a>
       </p>
       <a
         class="button"
@@ -248,9 +414,143 @@
         target="_blank"
         rel="noopener"
       >پیام در واتساپ</a>
+      <a
+        class="button secondary"
+        href="https://www.instagram.com/bhezad_irannejad"
+        target="_blank"
+        rel="noopener"
+      >پیج در اینستاگرام</a>
     </section>
   </main>
 
-  <footer>© گلدوزی موسوم</footer>
+  <footer>
+    <p>© گلدوزی موسوم</p>
+    <p>
+      <a href="https://www.instagram.com/bhezad_irannejad" target="_blank" rel="noopener">اینستاگرام: @bhezad_irannejad</a>
+    </p>
+  </footer>
+
+  <div class="zoom-box" id="zoomBox">
+    <img id="zoomImage" src="" alt="">
+  </div>
+
+  <script>
+    var zoomBox = document.getElementById('zoomBox');
+    var zoomImage = document.getElementById('zoomImage');
+    var scale = 1;
+    var posX = 0;
+    var posY = 0;
+    var startDist = 0;
+    var startScale = 1;
+    var startX = 0;
+    var startY = 0;
+    var startPosX = 0;
+    var startPosY = 0;
+    var moved = false;
+
+    function applyTransform() {
+      zoomImage.style.transform =
+        'translate(' + posX + 'px, ' + posY + 'px) scale(' + scale + ') ';
+    }
+
+    function resetZoom() {
+      scale = 1;
+      posX = 0;
+      posY = 0;
+      applyTransform();
+    }
+
+    function closeZoom() {
+      zoomBox.classList.remove('open');
+      zoomImage.src = '';
+      resetZoom();
+    }
+
+    function distance(touches) {
+      var dx = touches[0].clientX - touches[1].clientX;
+      var dy = touches[0].clientY - touches[1].clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    document.querySelectorAll('.card').forEach(function (card) {
+      var main = card.querySelector('.main-photo');
+      var thumbs = card.querySelectorAll('.thumbs img');
+      var thumbBox = card.querySelector('.thumbs');
+
+      if (thumbs.length < 2 && thumbBox) {
+        thumbBox.style.display = 'none';
+      }
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          main.src = thumb.src;
+          main.alt = card.querySelector('h3').textContent + ' گلدوزی موسوم';
+          thumbs.forEach(function (t) { t.classList.remove('active'); });
+          thumb.classList.add('active');
+        });
+      });
+
+      main.addEventListener('click', function () {
+        zoomImage.src = main.src;
+        zoomImage.alt = main.alt;
+        resetZoom();
+        zoomBox.classList.add('open');
+      });
+    });
+
+    zoomBox.addEventListener('click', function () {
+      if (!moved) closeZoom();
+    });
+
+    zoomBox.addEventListener('touchstart', function (event) {
+      moved = false;
+      startScale = scale;
+      startPosX = posX;
+      startPosY = posY;
+      if (event.touches.length === 2) {
+        startDist = distance(event.touches);
+      } else if (event.touches.length === 1) {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    zoomBox.addEventListener('touchmove', function (event) {
+      event.preventDefault();
+      moved = true;
+      if (event.touches.length === 2 && startDist > 0) {
+        var newDist = distance(event.touches);
+        scale = startScale * (newDist / startDist);
+        if (scale < 1) scale = 1;
+        if (scale > 5) scale = 5;
+        if (scale === 1) {
+          startPosX = 0;
+          startPosY = 0;
+        }
+        posX = startPosX;
+        posY = startPosY;
+        applyTransform();
+      } else if (event.touches.length === 1 && scale > 1) {
+        posX = startPosX + event.touches[0].clientX - startX;
+        posY = startPosY + event.touches[0].clientY - startY;
+        applyTransform();
+      }
+    }, { passive: false });
+
+    zoomBox.addEventListener('touchend', function (event) {
+      if (event.touches.length === 1 && scale > 1) {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        startPosX = posX;
+        startPosY = posY;
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeZoom();
+      }
+    });
+  </script>
 </body>
 </html>
