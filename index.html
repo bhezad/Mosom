@@ -126,6 +126,12 @@
       gap: 6px;
       padding: 8px 10px 0;
       overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .thumbs::-webkit-scrollbar {
+      display: none;
     }
 
     .thumbs img {
@@ -265,6 +271,16 @@
 
       .hero h1 {
         font-size: 1.7rem;
+      }
+
+      .thumbs {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .thumbs img {
+        width: 46px;
+        height: 46px;
       }
     }
   </style>
